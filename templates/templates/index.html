@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Reminder Dashboard</title>
+</head>
+<body>
+    <h1>Smart Reminder App</h1>
+
+    <h2>Welcome, {{ user_name }}!</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <hr>
+
+    <h2>Medicine Reminder</h2>
+
+    <form action="{{ url_for('add_medicine') }}" method="POST">
+        <label>Medicine Name:</label>
+        <input type="text" name="name" required>
+
+        <br><br>
+
+        <label>Instructions:</label>
+        <input type="text" name="instructions">
+
+        <br><br>
+
+        <label>Reminder Time:</label>
+        <input type="time" name="reminder_time" required>
+
+        <br><br>
+
+        <button type="submit">Add Medicine</button>
+    </form>
+
+    <h3>My Medicines</h3>
+
+    {% for medicine in medicines %}
+        <p>
+            {{ medicine.name }} -
+            {{ medicine.instructions }} -
+            {{ medicine.reminder_time }}
+            <a href="{{ url_for('delete_medicine', medicine_id=medicine.id) }}">Delete</a>
+        </p>
+    {% else %}
+        <p>No medicines added yet.</p>
+    {% endfor %}
+
+    <hr>
+
+    <h2>Student Task Reminder</h2>
+
+    <form action="{{ url_for('add_task') }}" method="POST">
+        <label>Task:</label>
+        <input type="text" name="title" required>
+
+        <br><br>
+
+        <label>Due Date:</label>
+        <input type="date" name="due_date">
+
+        <br><br>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h3>My Tasks</h3>
+
+    {% for task in tasks %}
+        <p>
+            {{ task.title }} -
+            {{ task.due_date }}
+            <a href="{{ url_for('delete_task', task_id=task.id) }}">Delete</a>
+        </p>
+    {% else %}
+        <p>No tasks added yet.</p>
+    {% endfor %}
+
+</body>
+</html>
